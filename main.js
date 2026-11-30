@@ -35,36 +35,25 @@ document.addEventListener("DOMContentLoaded", function () {
   var mobileMenu = document.querySelector(".mobile-menu");
 
   if (mobileMenuBtn && mobileMenu) {
+    function setMenuOpen(open) {
+      mobileMenu.classList.toggle("is-open", open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileMenuBtn.textContent = open ? "Close" : "Menu";
+    }
+
     mobileMenuBtn.addEventListener("click", function () {
-      var open = mobileMenu.style.display === "flex";
-      mobileMenu.style.display = open ? "none" : "flex";
-      mobileMenuBtn.innerHTML = open ? "Menu" : "Close";
+      setMenuOpen(mobileMenuBtn.getAttribute("aria-expanded") === "false");
     });
 
     mobileMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mobileMenu.style.display = "none";
-        mobileMenuBtn.innerHTML = "Menu";
-      });
+      link.addEventListener("click", function () { setMenuOpen(false); });
     });
-  }
 
-  // ---------- Scroll reveal ----------
-  var revealEls = document.querySelectorAll("section, .pub-item");
-  revealEls.forEach(function (el) { el.classList.add("reveal"); });
-
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-
-    revealEls.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    mobileMenu.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        mobileMenuBtn.focus();
+      }
+    });
   }
 });

@@ -18,36 +18,37 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#Home" class="nav-brand">Xilun Zhang</a>
-      <button id="mobile-menu-btn" class="nav-toggle" aria-label="Toggle menu">Menu</button>
+      <button id="mobile-menu-btn" class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
       <div class="nav-links">
         <a href="#News">News</a>
-        <a href="#Research">Research</a>
         <a href="#Blog">Blog</a>
+        <a href="#Research">Research</a>
         <a href="#Teaching">Teaching</a>
         <a href="#Service">Service</a>
         <a href="#Projects">Projects</a>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-          <i class="fa fa-moon-o"></i>
-        </button>
       </div>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fa fa-moon-o" aria-hidden="true"></i>
+      </button>
     </div>
-    <div class="mobile-menu">
+    <div class="mobile-menu" id="mobile-menu">
       <a href="#News">News</a>
+      <a href="#Blog">Blog</a>
       <a href="#Research">Research</a>
-        <a href="#Blog">Blog</a>
       <a href="#Teaching">Teaching</a>
       <a href="#Service">Service</a>
       <a href="#Projects">Projects</a>
     </div>
   </nav>
 
-<div class="container">
+<main class="container">
 
   <!-- Hero -->
   <section id="Home">
     <div class="hero">
       <div class="hero-text">
         <h1 class="hero-name">Xilun Zhang</h1>
+        <p class="hero-affiliation">Stanford University · PhD Student</p>
         <p class="hero-bio">
           I am a second-year PhD student in the <a href="https://stanfordasl.github.io/">Autonomous Systems Lab</a> at Stanford University, advised by <a href="https://web.stanford.edu/~pavone/">Prof. Marco Pavone</a>. I also work with <a href="https://ai.stanford.edu/~cbfinn/">Prof. Chelsea Finn</a>.
           I previously worked with <a href="https://www.mengdixu.me/">Mengdi Xu</a> and <a href="https://safeai-lab.github.io/">Prof. Ding Zhao</a> at Carnegie Mellon University, and <a href="https://scholar.google.com/citations?hl=en&user=19UAgLUAAAAJ&view_op=list_works&sortby=pubdate">Prof. Mo Chen</a> at Simon Fraser University.
@@ -64,7 +65,7 @@
         </div>
       </div>
       <div class="hero-photo">
-        <img src="images/me.jpg" alt="Xilun Zhang">
+        <img src="images/me.jpg" alt="Xilun Zhang" width="240" height="268">
       </div>
     </div>
   </section>
@@ -73,11 +74,11 @@
   <section id="News">
     <h2>News</h2>
     <ul class="news-list">
-      <li><span class="news-date">2026/11</span> <a href="https://xilunzhangrobo.github.io/robo-cop/">Robo-COP</a> was selected for a <span class="award-tag">Spotlight</span> at the Learn@Deploy Workshop @ CoRL 2026!</li>
-      <li><span class="news-date">2026/10</span> New preprint <a href="https://arxiv.org/abs/2610.09228">Robo-COP</a>: co-evolving robot orchestrators and policies through deployment!</li>
-      <li><span class="news-date">2026/06</span> CoVer-VLA was selected as a <span class="award-tag">Best Paper Finalist</span> at the ScaleBot Workshop @ CVPR 2026!</li>
-      <li><span class="news-date">2026/03</span> Gave an invited talk at <a href="https://www.nvidia.com/en-us/research/robotics/">Nvidia Robotics</a> on CoVer-VLA!</li>
-      <li><span class="news-date">2025/09</span> I am starting my PhD at Stanford, working on Vision-Language-Action Models and World Models!</li>
+      <li><span class="news-date">2026/11</span> <span><a href="https://xilunzhangrobo.github.io/robo-cop/">Robo-COP</a> was selected for a <span class="award-tag">Spotlight</span> at the Learn@Deploy Workshop @ CoRL 2026!</span></li>
+      <li><span class="news-date">2026/10</span> <span>New preprint <a href="https://arxiv.org/abs/2610.09228">Robo-COP</a>: co-evolving robot orchestrators and policies through deployment!</span></li>
+      <li><span class="news-date">2026/06</span> <span>CoVer-VLA was selected as a <span class="award-tag">Best Paper Finalist</span> at the ScaleBot Workshop @ CVPR 2026!</span></li>
+      <li><span class="news-date">2026/03</span> <span>Gave an invited talk at <a href="https://www.nvidia.com/en-us/research/robotics/">Nvidia Robotics</a> on CoVer-VLA!</span></li>
+      <li><span class="news-date">2025/09</span> <span>I am starting my PhD at Stanford, working on Vision-Language-Action Models and World Models!</span></li>
     </ul>
   </section>
 
@@ -105,12 +106,12 @@
     <div class="pub-list">
 
       <!-- Robo-COP -->
-      <div class="pub-item">
+      <div class="pub-item pub-item-featured">
         <div class="pub-img">
-          <img src="images/robocop.gif" alt="Robo-COP">
+          <img src="images/robocop.gif" alt="Robo-COP" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Co-Evolving Robot Orchestrators and Policies through Deployment</div>
+          <h3 class="pub-title">Co-Evolving Robot Orchestrators and Policies through Deployment</h3>
           <div class="pub-authors">
             <strong>Xilun Zhang</strong>,
             <a href="https://maggiewang.org/">Maggie Wang</a>,
@@ -130,13 +131,38 @@
         </div>
       </div>
 
-      <!-- CoVer-VLA -->
+      <!-- LIBERO-MAX -->
       <div class="pub-item">
         <div class="pub-img">
-          <img src="images/cover.gif" alt="CoVer-VLA">
+          <img src="images/libero-max.png" alt="Simulated robot arm in the LIBERO-MAX target relocation task" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Scaling Verification Can Be More Effective than Scaling Policy Learning for Vision-Language-Action Alignment</div>
+          <h3 class="pub-title">LIBERO-MAX: Do Robot Policies Adapt When the World Changes?</h3>
+          <div class="pub-authors">
+            <a href="https://yunbeizhang.github.io/">Yunbei Zhang*</a>,
+            Zijian Jin*, Yuanzhe Liu, Janet Wang,
+            <strong>Xilun Zhang</strong>,
+            Yuyou Zhang, Zhenyu Zhang, Daoan Zhang, Shuaicheng Niu, Gen Li,
+            Jianfei Yang, Jihun Hamm, Ismini Lourentzou, Weirui Ye, Bo Liu,
+            <a href="https://www.cs.utexas.edu/~pstone/">Peter Stone</a>,
+            <a href="https://web.stanford.edu/~pavone/">Marco Pavone</a>
+          </div>
+          <div class="pub-venue">NeurIPS 2026 Workshop on Robot Learning with World Models. * equal contribution.</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2609.36518">paper</a>
+            <a href="https://liberomax.github.io/">webpage</a>
+            <a href="https://github.com/liberomax/LIBERO-MAX">code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CoVer-VLA -->
+      <div class="pub-item pub-item-featured">
+        <div class="pub-img">
+          <img src="images/cover.gif" alt="CoVer-VLA" loading="lazy" decoding="async">
+        </div>
+        <div class="pub-text">
+          <h3 class="pub-title">Scaling Verification Can Be More Effective than Scaling Policy Learning for Vision-Language-Action Alignment</h3>
           <div class="pub-authors">
             <a href="https://www.linkedin.com/in/jackykwok02/">Jacky Kwok*</a>,
             <strong>Xilun Zhang*</strong>,
@@ -158,12 +184,12 @@
       </div>
 
       <!-- CAPTURE -->
-      <div class="pub-item">
+      <div class="pub-item pub-item-featured">
         <div class="pub-img">
-          <img src="images/capture.gif" alt="CAPTURE">
+          <img src="images/capture.gif" alt="CAPTURE" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Dynamics as Prompts: In-Context Learning for Sim-to-Real System Identifications</div>
+          <h3 class="pub-title">Dynamics as Prompts: In-Context Learning for Sim-to-Real System Identifications</h3>
           <div class="pub-authors">
             <strong>Xilun Zhang*</strong>,
             <a href="https://shiqiliu-67.github.io/">Shiqi Liu*</a>,
@@ -187,10 +213,10 @@
       <!-- HJ-ARL -->
       <div class="pub-item">
         <div class="pub-img">
-          <img src="images/HJARL.gif" alt="HJ-ARL">
+          <img src="images/HJARL.gif" alt="HJ-ARL" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Learning Robust Policies via Interpretable Hamilton-Jacobi Reachability-Guided Disturbances</div>
+          <h3 class="pub-title">Learning Robust Policies via Interpretable Hamilton-Jacobi Reachability-Guided Disturbances</h3>
           <div class="pub-authors">
             <a href="https://hu-hanyang.github.io/">Hanyang Hu</a>,
             <strong>Xilun Zhang</strong>,
@@ -210,10 +236,10 @@
       <!-- RoboTool -->
       <div class="pub-item">
         <div class="pub-img">
-          <img src="images/robotool.gif" alt="RoboTool">
+          <img src="images/robotool.gif" alt="RoboTool" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Creative Robot Tool Use with Large Language Models</div>
+          <h3 class="pub-title">Creative Robot Tool Use with Large Language Models</h3>
           <div class="pub-authors">
             <a href="https://www.mengdixu.me/">Mengdi Xu*</a>,
             <a href="https://peidehuang.github.io/">Peide Huang*</a>,
@@ -236,40 +262,13 @@
         </div>
       </div>
 
-      <!-- CoVeRS -->
-      <div class="pub-item">
-        <div class="pub-img">
-          <img src="images/covers.gif" alt="CoVeRS">
-        </div>
-        <div class="pub-text">
-          <div class="pub-title">Continual Vision-based Reinforcement Learning with Group Symmetries</div>
-          <div class="pub-authors">
-            <a href="https://shiqiliu-67.github.io/">Shiqi Liu*</a>,
-            <a href="https://www.mengdixu.me/">Mengdi Xu*</a>,
-            <a href="https://peidehuang.github.io/">Peide Huang</a>,
-            <strong>Xilun Zhang</strong>,
-            Yongkang Liu,
-            Kentaro Oguchi,
-            <a href="https://safeai-lab.github.io/">Ding Zhao</a>
-          </div>
-          <div class="pub-venue">
-            Conference on Robot Learning (<span class="highlight-venue">CoRL</span>), 2023. <span class="oral-tag">(oral, 6.6%)</span> * equal contribution.<br>
-            Abridged in RSS 2023 Workshop on Symmetries in Robot Learning.
-          </div>
-          <div class="pub-links">
-            <a href="https://arxiv.org/pdf/2210.12301.pdf">paper</a>
-            <a href="https://sites.google.com/view/rl-covers/">webpage</a>
-          </div>
-        </div>
-      </div>
-
       <!-- COMPASS -->
       <div class="pub-item">
         <div class="pub-img">
-          <img src="images/compass.gif" alt="COMPASS">
+          <img src="images/compass.gif" alt="COMPASS" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">What Went Wrong? Closing the Sim-to-Real Gap via Differentiable Causal Discovery</div>
+          <h3 class="pub-title">What Went Wrong? Closing the Sim-to-Real Gap via Differentiable Causal Discovery</h3>
           <div class="pub-authors">
             <a href="https://peidehuang.github.io/">Peide Huang</a>,
             <strong>Xilun Zhang*</strong>,
@@ -288,6 +287,33 @@
           <div class="pub-links">
             <a href="https://arxiv.org/pdf/2306.15864.pdf">paper</a>
             <a href="https://sites.google.com/view/sim2real-compass">webpage</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CoVeRS -->
+      <div class="pub-item">
+        <div class="pub-img">
+          <img src="images/covers.gif" alt="CoVeRS" loading="lazy" decoding="async">
+        </div>
+        <div class="pub-text">
+          <h3 class="pub-title">Continual Vision-based Reinforcement Learning with Group Symmetries</h3>
+          <div class="pub-authors">
+            <a href="https://shiqiliu-67.github.io/">Shiqi Liu*</a>,
+            <a href="https://www.mengdixu.me/">Mengdi Xu*</a>,
+            <a href="https://peidehuang.github.io/">Peide Huang</a>,
+            <strong>Xilun Zhang</strong>,
+            Yongkang Liu,
+            Kentaro Oguchi,
+            <a href="https://safeai-lab.github.io/">Ding Zhao</a>
+          </div>
+          <div class="pub-venue">
+            Conference on Robot Learning (<span class="highlight-venue">CoRL</span>), 2023. <span class="oral-tag">(oral, 6.6%)</span> * equal contribution.<br>
+            Abridged in RSS 2023 Workshop on Symmetries in Robot Learning.
+          </div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/pdf/2210.12301.pdf">paper</a>
+            <a href="https://sites.google.com/view/rl-covers/">webpage</a>
           </div>
         </div>
       </div>
@@ -322,10 +348,10 @@
 
       <div class="pub-item">
         <div class="pub-img">
-          <img src="images/dog.gif" alt="BeamWalking">
+          <img src="images/dog.gif" alt="BeamWalking" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Generalizable BeamWalking for Legged Robots with Reinforcement Learning</div>
+          <h3 class="pub-title">Generalizable BeamWalking for Legged Robots with Reinforcement Learning</h3>
           <div class="pub-authors">
             <strong>Xilun Zhang</strong>,
             <a href="https://linchangyi1.github.io/">Changyi Lin</a>,
@@ -341,11 +367,11 @@
 
       <div class="pub-item">
         <div class="pub-img">
-          <img src="images/HJ.png" alt="HJ Reachability">
+          <img src="images/HJ.png" alt="HJ Reachability" loading="lazy" decoding="async">
         </div>
         <div class="pub-text">
-          <div class="pub-title">Enhancing Robustness of Reinforcement Learning using Hamilton-Jacobi Reachability</div>
-          <div class="pub-authors">Xilun Zhang</div>
+          <h3 class="pub-title">Enhancing Robustness of Reinforcement Learning using Hamilton-Jacobi Reachability</h3>
+          <div class="pub-authors"><strong>Xilun Zhang</strong></div>
           <div class="pub-venue">16-886: Models &amp; Algorithms for Interactive Robotics (by Andrea Bajcsy)</div>
         </div>
       </div>
@@ -358,7 +384,7 @@
     <a href="https://github.com/jonbarron/website">Website Template</a>
   </div>
 
-</div>
+</main>
 <script src="main.js"></script>
 </body>
 </html>
