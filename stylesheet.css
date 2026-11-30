@@ -268,14 +268,7 @@ h2 {
   font-weight: 600;
 }
 
-.pub-venue .oral-tag {
-  color: #b908c5;
-  font-weight: 600;
-}
-
 :root[data-theme="dark"] .pub-venue .highlight-venue { color: #f3f5f8; }
-:root[data-theme="dark"] .pub-venue .oral-tag { color: #e07be8; }
-
 .award-tag {
   color: #e09010;
   font-weight: 700;
