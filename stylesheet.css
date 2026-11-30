@@ -198,7 +198,13 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.pub-list { display: grid; }
+.pub-list {
+  display: grid;
+  grid-auto-rows: 1fr;
+  row-gap: 0.4rem;
+}
+
+.pub-list > .pub-item { align-content: start; }
 
 .pub-item {
   display: grid;
@@ -210,7 +216,6 @@ h2 {
 }
 
 .pub-item-featured {
-  margin-block: 0.2rem;
   background: var(--highlight);
   border: 1px solid var(--feature-line);
   border-left: 3px solid var(--accent);
