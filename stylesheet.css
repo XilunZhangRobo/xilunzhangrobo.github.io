@@ -225,6 +225,18 @@ h2 {
   border: 1px solid var(--line);
 }
 
+#Research .pub-img img,
+#Projects .pub-img img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+#Research .pub-img-crop img {
+  object-fit: cover;
+  object-position: center 65%;
+}
+
 .pub-title {
   margin: 0 0 0.32rem;
   font-size: 1.08rem;
